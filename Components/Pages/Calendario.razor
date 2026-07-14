@@ -1,0 +1,22 @@
+@page "/calendario" 
+//url del calendario 
+@using ProyectoIntegrador.Models //busca el modelo de partido para poder usarlo en la lista de partidos
+
+<h1>Calendario del Mundial 2026</h1>
+
+<ul>
+    @foreach (var partido in partidos) //por cada partido
+    {
+        <li>@partido.Local vs @partido.Visitante — @partido.Sede (@partido.Estado)</li>
+        //@ es para mostrar el valor de la propiedad del objeto partido
+    }
+</ul>
+
+@code { //lista de partidos que se mostrará en el calendario
+    private List<Partido> partidos = new List<Partido>
+    {
+        new Partido { Id = 1, Local = "Ecuador", Visitante = "México", Sede = "Estadio Azteca", Estado = "Programado" },
+        new Partido { Id = 2, Local = "Argentina", Visitante = "Brasil", Sede = "MetLife Stadium", Estado = "Programado" },
+        new Partido { Id = 3, Local = "España", Visitante = "Francia", Sede = "SoFi Stadium", Estado = "Finalizado" }
+    };
+}
