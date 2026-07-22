@@ -1,0 +1,52 @@
+﻿@page "/registro"
+@rendermode InteractiveServer
+
+<h1>Crear cuenta</h1>
+
+<div style="max-width: 400px;">
+    <div class="mb-3">
+        <label>Nombre de usuario:</label>
+        <input type="text" @bind="usuario" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Contraseña:</label>
+        <input type="password" @bind="contrasena" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Confirmar contraseña:</label>
+        <input type="password" @bind="confirmar" class="form-control" />
+    </div>
+
+    <button class="btn btn-primary" @onclick="RegistrarUsuario">Registrarme</button>
+
+    <p class="mt-3">@mensaje</p>
+</div>
+
+@code {
+    private string usuario = "";
+    private string contrasena = "";
+    private string confirmar = "";
+    private string mensaje = "";
+
+    private void RegistrarUsuario()
+    {
+        if (string.IsNullOrWhiteSpace(usuario) || string.IsNullOrWhiteSpace(contrasena))
+        {
+            mensaje = "Debes llenar todos los campos.";
+            return;
+        }
+
+        if (contrasena != confirmar)
+        {
+            mensaje = "Las contraseñas no coinciden.";
+            return;
+        }
+
+        // Aquí, en la versión real, se enviaría el registro al backend por API.
+        // El backend crea el usuario, guarda la contraseña con hash y acredita
+        // los 10 UTNGolCoin de bienvenida.
+        mensaje = $"¡Cuenta creada para '{usuario}'! Recibiste 10 UTNGolCoin de bienvenida.";
+    }
+}

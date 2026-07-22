@@ -1,0 +1,44 @@
+@page "/posiciones"
+@using ProyectoIntegrador.Models
+
+<h1>Tabla de Posiciones — Grupo A</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Selección</th>
+            <th>PJ</th>
+            <th>G</th>
+            <th>E</th>
+            <th>P</th>
+            <th>GF</th>
+            <th>GC</th>
+            <th>Pts</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in posiciones)
+        {
+            <tr>
+                <td>@p.Seleccion</td>
+                <td>@p.Jugados</td>
+                <td>@p.Ganados</td>
+                <td>@p.Empatados</td>
+                <td>@p.Perdidos</td>
+                <td>@p.GolesFavor</td>
+                <td>@p.GolesContra</td>
+                <td>@p.Puntos</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private List<Posicion> posiciones = new List<Posicion>
+    {
+        new Posicion { Seleccion = "México", Jugados = 3, Ganados = 2, Empatados = 1, Perdidos = 0, GolesFavor = 5, GolesContra = 2, Puntos = 7 },
+        new Posicion { Seleccion = "Ecuador", Jugados = 3, Ganados = 2, Empatados = 0, Perdidos = 1, GolesFavor = 4, GolesContra = 3, Puntos = 6 },
+        new Posicion { Seleccion = "Canadá", Jugados = 3, Ganados = 1, Empatados = 0, Perdidos = 2, GolesFavor = 2, GolesContra = 4, Puntos = 3 },
+        new Posicion { Seleccion = "Croacia", Jugados = 3, Ganados = 0, Empatados = 1, Perdidos = 2, GolesFavor = 1, GolesContra = 3, Puntos = 1 }
+    };
+}

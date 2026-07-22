@@ -1,0 +1,73 @@
+@page "/predicciones"
+@rendermode InteractiveServer
+<h1>Hacer una Predicción</h1>
+
+<p>Partido: <strong>Ecuador vs México</strong></p>
+<p>Tu saldo: <strong>@saldo UTNGolCoin</strong></p>
+
+<p>Tu predicción:</p>
+<button class="btn btn-outline-primary" @onclick='() => Elegir("1")'>1 - Gana Ecuador</button>
+<button class="btn btn-outline-secondary" @onclick='() => Elegir("X")'>X - Empate</button>
+<button class="btn btn-outline-primary" @onclick='() => Elegir("2")'>2 - Gana México</button>
+
+<p class="mt-3">Elegiste: <strong>@seleccion</strong></p>
+
+<div class="mt-3">
+    <label>Monto a apostar:</label>
+    <input type="number" @bind="monto" class="form-control" style="width: 200px;" />
+</div>
+
+<button class="btn btn-success mt-3" @onclick="Confirmar">Confirmar predicción</button>
+
+<p class="mt-3 text-danger">@mensaje</p>
+
+@code {
+    private string seleccion = "nada aún";
+    private int saldo = 10;
+    private int monto = 0;
+    private string mensaje = "";
+    private bool yaPredijo = false;
+   private DateTime horaPartido = DateTime.Now.AddDays(5);
+
+    private void Elegir(string opcion)
+    {
+        seleccion = opcion;
+    }
+
+    private void Confirmar()
+    {
+        if (yaPredijo)
+        {
+            mensaje = "Ya realizaste tu predicción para este partido. Solo se permite una.";
+            return;
+        }
+
+        if (DateTime.Now >= horaPartido)
+        {
+            mensaje = "El partido ya comenzó. Las predicciones están cerradas.";
+            return;
+        }
+
+        if (seleccion == "nada aún")
+        {
+            mensaje = "Debes elegir 1, X o 2 antes de confirmar.";
+            return;
+        }
+
+        if (monto <= 0)
+        {
+            mensaje = "El monto debe ser mayor que cero.";
+            return;
+        }
+
+        if (monto > saldo)
+        {
+            mensaje = "Saldo insuficiente. No puedes apostar más de lo que tienes.";
+            return;
+        }
+
+        saldo = saldo - monto;
+        yaPredijo = true;
+        mensaje = $"¡Predicción registrada! Apostaste {monto} a '{seleccion}'. Saldo restante: {saldo}";
+    }
+}

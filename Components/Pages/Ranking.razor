@@ -1,0 +1,44 @@
+﻿@page "/ranking"
+@using ProyectoIntegrador.Models
+
+<h1>Ranking de Usuarios</h1>
+<p>Clasificación por saldo y aciertos</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Usuario</th>
+            <th>Aciertos</th>
+            <th>Predicciones</th>
+            <th>Saldo</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            int posicion = 1;
+        }
+        @foreach (var r in ranking)
+        {
+            <tr>
+                <td>@posicion</td>
+                <td>Usuario @r.UsuarioId</td>
+                <td>@r.Aciertos</td>
+                <td>@r.TotalPredicciones</td>
+                <td>@r.Saldo</td>
+            </tr>
+            posicion++;
+        }
+    </tbody>
+</table>
+
+@code {
+    private List<RankingItem> ranking = new List<RankingItem>
+    {
+        new RankingItem { UsuarioId = 3, Saldo = 42, Aciertos = 8, TotalPredicciones = 10 },
+        new RankingItem { UsuarioId = 1, Saldo = 35, Aciertos = 7, TotalPredicciones = 11 },
+        new RankingItem { UsuarioId = 5, Saldo = 28, Aciertos = 6, TotalPredicciones = 9 },
+        new RankingItem { UsuarioId = 2, Saldo = 21, Aciertos = 5, TotalPredicciones = 8 },
+        new RankingItem { UsuarioId = 4, Saldo = 14, Aciertos = 3, TotalPredicciones = 7 }
+    };
+}

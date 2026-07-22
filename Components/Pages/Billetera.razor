@@ -1,0 +1,50 @@
+﻿@page "/billetera"
+@using ProyectoIntegrador.Models
+@inject ProyectoIntegrador.Services.SesionService Sesion
+
+<h1>Mi Billetera</h1>
+
+@if (!Sesion.HaySesion)
+{
+    <p>Debes iniciar sesión para ver tu billetera.</p>
+    <a href="login" class="btn btn-primary">Ir a iniciar sesión</a>
+}
+else
+{
+    <p>Usuario: <strong>@Sesion.NombreUsuario</strong></p>
+    <p style="font-size: 1.5rem;">Saldo: <strong>@saldo UTNGolCoin</strong></p>
+
+    <h3 class="mt-4">Historial de transacciones</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Tipo</th>
+                <th>Monto</th>
+                <th>Saldo resultante</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var t in transacciones)
+            {
+                <tr>
+                    <td>@t.Tipo</td>
+                    <td>@t.Monto</td>
+                    <td>@t.SaldoResultante</td>
+                    <td>@t.Fecha.ToString("dd/MM/yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private decimal saldo = 15;
+    private List<Transaccion> transacciones = new List<Transaccion>
+    {
+        new Transaccion { Tipo = "Bono bienvenida", Monto = 10, SaldoResultante = 10, Fecha = new DateTime(2026, 6, 11) },
+        new Transaccion { Tipo = "Predicción", Monto = -5, SaldoResultante = 5, Fecha = new DateTime(2026, 6, 11) },
+        new Transaccion { Tipo = "Premio", Monto = 9, SaldoResultante = 14, Fecha = new DateTime(2026, 6, 12) },
+        new Transaccion { Tipo = "Bono diario", Monto = 1, SaldoResultante = 15, Fecha = new DateTime(2026, 6, 13) }
+    };
+}
